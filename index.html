@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>var t=localStorage.getItem('mm-theme');if(t)document.documentElement.setAttribute('data-theme',t);</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Metamorphosis</title>
+  <meta name="description" content="A clinical human performance system. Body. Mind. Identity. Evidence-based protocols backed by 40 years of AIIMS neurophysiology research. For anyone ready to rebuild.">
+  <meta property="og:title" content="Project Metamorphosis — Clinical Human Performance System">
+  <meta property="og:description" content="Evidence-based protocols for body, mind, and identity. Backed by 40 years of AIIMS neurophysiology research. For anyone ready to rebuild.">
+  <meta property="og:image" content="founder.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Project Metamorphosis">
+  <meta name="twitter:description" content="Evidence-based protocols for body, mind, and identity. Backed by 40 years of AIIMS research.">
+  <meta name="twitter:image" content="founder.jpg">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ══════════════════════════════════════
+       INDEX.HTML — Page-Specific Overrides
+       ══════════════════════════════════════ */
+
+    /* ── Section overrides (index uses larger padding/fonts than shared) ── */
+    .sec { padding: 160px 0; }
+    .sec--sm { padding: 100px 0; }
+    .sec-h { font-size: clamp(32px, 5.5vw, 64px); }
+    @media (max-width: 768px) {
+      .sec { padding: 100px 0; }
+    }
+
+    /* ── Final CTA override (index uses 80vh, shared uses 60vh) ── */
+    .final { min-height: 80vh; }
+
+    /* ── FAQ overrides (index uses narrower widths than shared) ── */
+    .faq-list { max-width: 640px; }
+    .faq-a-inner { max-width: 560px; }
+
+    /* ══════════════════════════════════════
+       LIGHT MODE — Index-Specific Components
+       ══════════════════════════════════════ */
+
+    /* Problem cards */
+    [data-theme="light"] .problem-grid { background: rgba(0,0,0,0.04); }
+    [data-theme="light"] .problem-card { background: var(--bg-raised); }
+    [data-theme="light"] .problem-card:hover { background: #F5F5F5; }
+    [data-theme="light"] .problem-p { color: #424245; }
+
+    /* Stats */
+    [data-theme="light"] .stats { background: rgba(0,0,0,0.04); }
+    [data-theme="light"] .stat { background: var(--bg); }
+    [data-theme="light"] .stat:hover { background: var(--bg-raised); }
+    [data-theme="light"] .stat-label { color: #86868B; }
+
+    /* Founder */
+    [data-theme="light"] .founder-img img { filter: grayscale(0%); }
+    [data-theme="light"] .founder-bio { color: #424245; }
+
+    /* Pillars */
+    [data-theme="light"] .pillar-grid { background: rgba(0,0,0,0.04); }
+    [data-theme="light"] .pillar { background: var(--bg); }
+    [data-theme="light"] .pillar:hover { background: var(--bg-raised); }
+    [data-theme="light"] .pillar-p { color: #424245; }
+
+    /* Audience cards */
+    [data-theme="light"] .audience-card {
+      background: var(--bg-raised);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04);
+      border-color: transparent;
+    }
+    [data-theme="light"] .audience-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08), 0 0 0 1px rgba(212,32,32,0.12);
+      border-color: transparent;
+    }
+    [data-theme="light"] .audience-p { color: #424245; }
+
+    /* Science section — override hardcoded dark backgrounds */
+    [data-theme="light"] .science-banner {
+      background: #FFFFFF !important;
+      border-color: rgba(0,0,0,0.08) !important;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    [data-theme="light"] .science-banner-line {
+      background: linear-gradient(90deg, transparent, var(--red), transparent) !important;
+    }
+    [data-theme="light"] .science-doc-card {
+      background: #F5F5F7 !important;
+      border-color: rgba(0,0,0,0.06) !important;
+    }
+    [data-theme="light"] .science-doc-name { color: #1D1D1F; }
+    [data-theme="light"] .science-cred-list li { color: #424245 !important; font-size: 15px !important; }
+    [data-theme="light"] .science-text { color: #424245 !important; }
+    [data-theme="light"] .science-text strong { color: #1D1D1F !important; }
+    [data-theme="light"] .science-text em { color: #1D1D1F !important; }
+
+    /* Buy card */
+    [data-theme="light"] .buy-card {
+      background: var(--bg-raised) !important;
+      border-color: rgba(0,0,0,0.08) !important;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    [data-theme="light"] .buy-card::before { display: none; }
+    [data-theme="light"] .buy-card::after { display: none; }
+    [data-theme="light"] .buy-desc { color: #424245; }
+    [data-theme="light"] .buy-features li { color: #424245; }
+
+    /* Tier rows */
+    [data-theme="light"] .tier-row {
+      background: #FFFFFF;
+      border-color: rgba(0,0,0,0.08);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    [data-theme="light"] .tier-row:first-child { border-top-color: rgba(0,0,0,0.08); }
+    [data-theme="light"] .tier-row:hover {
+      border-color: rgba(212,32,32,0.15);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+    }
+    [data-theme="light"] .tier-name { color: #1D1D1F; }
+    [data-theme="light"] .tier-sub { color: #424245; }
+    [data-theme="light"] .tier-spots { color: #86868B; }
+    [data-theme="light"] .tier-cta { color: #1D1D1F; border-color: #1D1D1F; }
+    [data-theme="light"] .tier-cta:hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+    /* Process steps */
+    [data-theme="light"] .process-grid { background: rgba(0,0,0,0.04); }
+    [data-theme="light"] .process-step { background: var(--bg); }
+    [data-theme="light"] .process-step:hover { background: var(--bg-raised); }
+    [data-theme="light"] .process-num { color: #D2D2D7; }
+    [data-theme="light"] .process-p { color: #424245; }
+
+    /* ══════════════════════════════
+       SCROLL-DRIVEN SECTION ANIMATIONS
+       ══════════════════════════════ */
+    .scroll-section {
+      opacity: 0;
+      transform: translateY(60px) scale(0.97);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .scroll-section.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Parallax wrapper */
+    .parallax-slow { transition: transform 0.1s linear; }
+
+    /* ══════════════════════════════
+       NAV — Index-Specific (pulse dot)
+       ══════════════════════════════ */
+    .pulse-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+      animation: breathe 2.5s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.3; box-shadow: 0 0 0 0 transparent; }
+      50% { opacity: 1; box-shadow: 0 0 14px 6px rgba(212,32,32,0.5); }
+    }
+
+    /* ══════════════════════════════
+       HERO
+       ══════════════════════════════ */
+    .hero {
+      min-height: 100vh; min-height: 100dvh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      padding: 100px 32px 60px;
+      position: relative;
+    }
+
+    /* Pulsating concentric rings */
+    .hero-rings {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-ring {
+      position: absolute;
+      top: 50%; left: 50%;
+      border-radius: 50%;
+      border: 1px solid rgba(212,32,32,0.12);
+      transform: translate(-50%, -50%);
+    }
+
+    .hero-ring--1 {
+      width: 250px; height: 250px;
+      animation: ringPulse 4s ease-in-out infinite;
+    }
+    .hero-ring--2 {
+      width: 450px; height: 450px;
+      animation: ringPulse 5s ease-in-out infinite 0.8s;
+    }
+    .hero-ring--3 {
+      width: 650px; height: 650px;
+      animation: ringPulse 6s ease-in-out infinite 1.6s;
+    }
+    .hero-ring--4 {
+      width: 850px; height: 850px;
+      animation: ringPulse 7s ease-in-out infinite 2.4s;
+    }
+
+    @keyframes ringPulse {
+      0%, 100% { opacity: 0.1; transform: translate(-50%, -50%) scale(1); border-color: rgba(212,32,32,0.06); }
+      50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.04); border-color: rgba(212,32,32,0.2); }
+    }
+
+    .hero-h {
+      font-family: var(--font-h);
+      font-size: clamp(48px, 9vw, 110px);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      max-width: 1000px;
+      position: relative;
+    }
+
+    /* Rotating text container */
+    .hero-rotate {
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+      vertical-align: bottom;
+      height: 1.1em;
+    }
+    .hero-rotate-inner {
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-rotate-word {
+      font-weight: 700;
+      color: var(--red);
+      text-shadow: 0 0 60px rgba(212,32,32,0.3);
+      height: 1.1em;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .hero-p {
+      margin-top: 32px;
+      font-size: 18px; color: var(--dim);
+      max-width: 500px; line-height: 1.7; font-weight: 300;
+      position: relative;
+    }
+
+    .hero-actions {
+      margin-top: 40px;
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+      position: relative;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px; left: 50%; transform: translateX(-50%);
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--faint);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.4; }
+      50% { transform: translateX(-50%) translateY(8px); opacity: 1; }
+    }
+
+    .hero-scroll-line {
+      width: 1px; height: 32px;
+      background: linear-gradient(var(--faint), transparent);
+    }
+
+    /* ══════════════════════════════
+       PROBLEM → SOLUTION STRIP
+       ══════════════════════════════ */
+    .problem-strip {
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .problem-strip::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(212,32,32,0.04) 0%, transparent 50%, rgba(212,32,32,0.02) 100%);
+      pointer-events: none;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .problem-card {
+      background: var(--bg);
+      padding: 40px 24px;
+      text-align: center;
+      transition: all 0.5s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .problem-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 2px;
+      background: var(--red);
+      transition: width 0.5s;
+    }
+    .problem-card:hover::after { width: 60%; }
+    .problem-card:hover { background: var(--bg-raised); }
+
+    .problem-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .problem-label {
+      font-family: var(--font-h);
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .problem-label--attack { color: var(--red); }
+    .problem-label--preempt { color: #4A90D9; }
+    .problem-label--deter { color: #2ECC71; }
+    .problem-label--respond { color: var(--gold); }
+
+    .problem-title {
+      font-family: var(--font-h);
+      font-size: 19px; font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .problem-p {
+      font-size: 15px;
+      color: var(--dim);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      .problem-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .problem-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ══════════════════════════════
+       BEFORE/AFTER
+       ══════════════════════════════ */
+    .ba { padding: 120px 0; }
+    .ba-grid {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+    .ba-panel {
+      position: relative; aspect-ratio: 3/4; overflow: hidden;
+      transition: transform 0.6s;
+    }
+    .ba-panel:hover { transform: scale(1.02); }
+    .ba-panel img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+    .ba-panel:hover img { transform: scale(1.05); }
+    .ba-tag {
+      position: absolute; bottom: 20px; left: 20px;
+      font-family: var(--font-h);
+      font-size: 10px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--white);
+      background: rgba(0,0,0,0.6);
+      padding: 6px 14px; border-radius: 100px;
+      backdrop-filter: blur(8px);
+    }
+    .ba-tag--after { background: var(--red); }
+    @media (max-width: 640px) {
+      .ba-grid { grid-template-columns: 1fr; max-width: 360px; }
+    }
+
+    /* ══════════════════════════════
+       STATS (count-up on scroll)
+       ══════════════════════════════ */
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+    }
+    .stat {
+      background: var(--bg);
+      text-align: center;
+      padding: 48px 16px;
+      transition: background 0.5s;
+    }
+    .stat:hover { background: var(--bg-raised); }
+    .stat-num {
+      font-family: var(--font-h);
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 12px; color: var(--dim);
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    @media (max-width: 640px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ══════════════════════════════
+       FOUNDER
+       ══════════════════════════════ */
+    .founder-wrap {
+      display: flex; gap: 64px; align-items: center;
+      max-width: 800px; margin: 0 auto;
+    }
+    .founder-img {
+      width: 280px; flex-shrink: 0;
+      border-radius: 16px; overflow: hidden;
+      position: relative;
+    }
+    .founder-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      box-shadow: inset 0 0 40px rgba(212,32,32,0.1);
+      pointer-events: none;
+    }
+    .founder-img img { width: 100%; filter: grayscale(20%); transition: filter 0.6s; }
+    .founder-img:hover img { filter: grayscale(0%); }
+    .founder-text { flex: 1; }
+    .founder-name {
+      font-family: var(--font-h);
+      font-size: 24px; font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .founder-role { font-size: 13px; color: var(--dim); margin-bottom: 16px; }
+    .founder-bio { font-size: 17px; color: var(--dim); line-height: 1.8; }
+    .founder-bio strong { color: var(--white); font-weight: 500; }
+    @media (max-width: 768px) {
+      .founder-wrap { flex-direction: column; gap: 32px; text-align: center; }
+      .founder-img { width: 200px; margin: 0 auto; }
+    }
+
+    /* ══════════════════════════════
+       SCIENCE SECTION
+       ══════════════════════════════ */
+    .science-banner {
+      border: 1px solid rgba(212,32,32,0.15);
+      border-radius: 24px;
+      padding: 56px 48px;
+      background: linear-gradient(165deg, rgba(212,32,32,0.06) 0%, var(--bg-raised) 30%, var(--bg) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .science-banner-line {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
+    }
+    .science-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 36px;
+    }
+    .science-doc-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.02);
+    }
+    .science-doc-name {
+      font-family: var(--font-h);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .science-doc-creds {
+      font-size: 14px;
+      color: var(--red);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .science-doc-affil {
+      font-size: 14px;
+      color: var(--dim);
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .science-cred-list {
+      list-style: none;
+      padding: 0;
+    }
+    .science-cred-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 15px;
+      color: var(--dim);
+      line-height: 1.5;
+    }
+    .science-cred-list li::before {
+      content: '\2713';
+      color: var(--red);
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .science-text {
+      font-size: 17px;
+      color: var(--dim);
+      line-height: 1.8;
+    }
+    .science-text strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+    .science-text em {
+      color: var(--white);
+      font-style: normal;
+    }
+    .science-aiims-tag {
+      display: inline-block;
+      font-family: var(--font-h);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-top: 16px;
+    }
+    @media (max-width: 768px) {
+      .science-grid { grid-template-columns: 1fr; }
+      .science-banner { padding: 36px 24px; }
+    }
+
+    /* ══════════════════════════════
+       PILLARS
+       ══════════════════════════════ */
+    .pillar-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+    }
+    .pillar {
+      background: var(--bg);
+      padding: 48px 32px;
+      transition: all 0.5s;
+      position: relative;
+      overflow: hidden;
+    }
+    .pillar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s;
+    }
+    .pillar:hover::before { transform: scaleX(1); }
+    .pillar:hover { background: var(--bg-raised); }
+    .pillar-num {
+      font-family: var(--font-h);
+      font-size: 11px; font-weight: 600; letter-spacing: 2px;
+      color: var(--red); margin-bottom: 20px;
+    }
+    .pillar-title {
+      font-family: var(--font-h);
+      font-size: 24px; font-weight: 600;
+      line-height: 1.3; margin-bottom: 14px;
+    }
+    .pillar-p { font-size: 16px; color: var(--dim); line-height: 1.7; }
+    @media (max-width: 768px) {
+      .pillar-grid { grid-template-columns: 1fr; }
+      .science-grid { grid-template-columns: 1fr !important; }
+    }
+
+    /* ══════════════════════════════
+       AUDIENCE SEGMENTS
+       ══════════════════════════════ */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .audience-card {
+      padding: 32px 24px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--bg-raised);
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .audience-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--red);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .audience-card:hover { border-color: rgba(212,32,32,0.2); transform: translateY(-4px); }
+    .audience-card:hover::before { opacity: 1; }
+    .audience-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+    .audience-title {
+      font-family: var(--font-h);
+      font-size: 18px; font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .audience-p { font-size: 14px; color: var(--dim); line-height: 1.7; }
+    @media (max-width: 768px) {
+      .audience-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .audience-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ══════════════════════════════
+       HOW IT WORKS
+       ══════════════════════════════ */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      margin-top: 48px;
+    }
+    .process-step {
+      background: var(--bg);
+      padding: 48px 32px;
+      text-align: center;
+      transition: background 0.4s;
+    }
+    .process-step:hover { background: var(--bg-raised); }
+    .process-num {
+      font-family: var(--font-h);
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--faint);
+      margin-bottom: 16px;
+      line-height: 1;
+    }
+    .process-title {
+      font-family: var(--font-h);
+      font-size: 18px; font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .process-p { font-size: 15px; color: var(--dim); line-height: 1.6; }
+    @media (max-width: 768px) {
+      .process-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ══════════════════════════════
+       BUY CARD
+       ══════════════════════════════ */
+    .buy-card {
+      max-width: 560px; margin: 0 auto;
+      border: 1px solid rgba(212,32,32,0.15);
+      border-radius: 24px;
+      padding: 56px 48px;
+      background: linear-gradient(165deg, #0F0808 0%, #0C0C0C 40%, #100808 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.5s, transform 0.5s;
+    }
+    .buy-card:hover {
+      box-shadow: 0 0 80px rgba(212,32,32,0.2), 0 0 200px rgba(212,32,32,0.06);
+      transform: translateY(-4px);
+    }
+    .buy-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 4px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
+      box-shadow: 0 0 30px var(--red-glow);
+      animation: cardLine 3s ease-in-out infinite;
+    }
+    .buy-card::after {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at 50% 0%, rgba(212,32,32,0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    @keyframes cardLine {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; box-shadow: 0 0 50px var(--red-glow); }
+    }
+
+    .buy-tag {
+      font-family: var(--font-h);
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 20px;
+      position: relative;
+    }
+    .buy-title {
+      font-family: var(--font-h);
+      font-size: 36px; font-weight: 700; margin-bottom: 10px;
+      position: relative;
+    }
+    .buy-desc {
+      font-size: 17px; color: var(--dim);
+      line-height: 1.7; margin-bottom: 28px;
+      max-width: 400px; margin-left: auto; margin-right: auto;
+      position: relative;
+    }
+    .buy-price {
+      font-family: var(--font-h);
+      font-size: 56px; font-weight: 700; margin-bottom: 4px;
+      position: relative;
+      background: linear-gradient(180deg, var(--white-full) 0%, rgba(245,245,245,0.7) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .buy-price-sub {
+      font-size: 14px; color: var(--dim); margin-bottom: 32px;
+      position: relative;
+    }
+    .buy-features {
+      text-align: left; margin-bottom: 36px; padding: 0;
+      position: relative;
+    }
+    .buy-features li {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 0; font-size: 16px; color: var(--dim); list-style: none;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .buy-features li:last-child { border-bottom: none; }
+    .buy-features li::before {
+      content: '\2713'; color: var(--red); font-weight: 700; font-size: 15px;
+      flex-shrink: 0;
+    }
+    .buy-btn {
+      display: block; width: 100%;
+      font-family: var(--font-h);
+      font-size: 16px; font-weight: 700;
+      letter-spacing: 0.5px; padding: 20px;
+      background: var(--red); color: var(--white-full);
+      border: none; border-radius: 14px; cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 8px 32px var(--red-glow);
+      position: relative;
+    }
+    .buy-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 56px var(--red-glow);
+    }
+    .buy-note {
+      margin-top: 14px; font-size: 13px; color: var(--faint);
+      position: relative;
+    }
+    @media (max-width: 640px) {
+      .buy-card { padding: 40px 28px; margin: 0 16px; }
+      .buy-price { font-size: 44px; }
+    }
+
+    /* ══════════════════════════════
+       TIERS — Apple-style cards
+       ══════════════════════════════ */
+    .tier-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tier-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 32px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--bg-raised);
+      transition: all 0.3s;
+    }
+    .tier-row:first-child { border-top: 1px solid var(--border); }
+    .tier-row:hover {
+      border-color: rgba(212,32,32,0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .tier-name {
+      font-family: var(--font-h);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .tier-sub {
+      font-size: 16px;
+      color: var(--dim);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+    .tier-badge {
+      font-family: var(--font-h);
+      font-size: 10px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold); background: var(--gold-soft);
+      padding: 4px 10px; border-radius: 6px;
+      display: inline-block; margin-top: 8px;
+    }
+    .tier-spots {
+      font-family: var(--font-h);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--dim);
+      white-space: nowrap;
+    }
+    .tier-cta {
+      font-family: var(--font-h);
+      font-size: 14px; font-weight: 600;
+      letter-spacing: 0.3px;
+      padding: 12px 28px;
+      border: 2px solid var(--dim);
+      border-radius: 100px;
+      color: var(--white);
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+    .tier-cta:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px var(--red-glow);
+    }
+    @media (max-width: 640px) {
+      .tier-row { grid-template-columns: 1fr; gap: 12px; padding: 24px 20px; }
+      .tier-spots { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Aurora Background -->
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora-mesh"></div>
+    <div class="aurora-orb aurora-orb--1"></div>
+    <div class="aurora-orb aurora-orb--2"></div>
+    <div class="aurora-orb aurora-orb--3"></div>
+  </div>
+
+  <div class="page-content">
+
+  <!-- Nav -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo">META<span class="logo-red">MORPH</span>OSIS</a>
+    <div class="nav-right" id="navRight">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="vision.html" class="nav-link">Vision</a>
+      <a href="services.html" class="nav-link">Services</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfL_2fbiwoMijdo_48XYXgcNSxDBuQAkqPQJ4VCGzEvJ9ubfw/viewform?usp=dialog" target="_blank" class="nav-btn">Get Started</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="icon-moon">&#9790;</span>
+        <span class="icon-sun">&#9728;</span>
+      </button>
+    </div>
+    <button class="nav-menu" id="navMenu" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-rings">
+      <div class="hero-ring hero-ring--1"></div>
+      <div class="hero-ring hero-ring--2"></div>
+      <div class="hero-ring hero-ring--3"></div>
+      <div class="hero-ring hero-ring--4"></div>
+    </div>
+    <div class="hero-glow"></div>
+    <p class="hero-tag r">Clinical Human Performance System</p>
+    <h1 class="hero-h r rd1">
+      We believe in removing your<br>
+      <span class="hero-rotate" id="heroRotate">
+        <span class="hero-rotate-inner" id="heroRotateInner">
+          <span class="hero-rotate-word">barriers.</span>
+          <span class="hero-rotate-word">mental fog.</span>
+          <span class="hero-rotate-word">broken habits.</span>
+          <span class="hero-rotate-word">lost identity.</span>
+          <span class="hero-rotate-word">limits.</span>
+        </span>
+      </span><br>
+      and finding your <span style="font-weight:700;color:var(--red);">full potential.</span>
+    </h1>
+    <p class="hero-p r rd2">
+      Evidence-based protocols for body, mind, and identity. Backed by 40 years of AIIMS neurophysiology research. For anyone &mdash; any age, any stage of life &mdash; ready to rebuild.
+    </p>
+    <div class="hero-actions r rd3">
+      <a href="#gym" class="btn btn-primary">Buy Gym Plan</a>
+      <a href="#consultation" class="btn btn-ghost">Book a Consultation</a>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Problem Solver Strategy Grid -->
+  <div class="problem-strip scroll-section">
+    <div class="container">
+      <div class="problem-grid">
+        <div class="problem-card">
+          <span class="problem-icon">&#9878;</span>
+          <div class="problem-label problem-label--attack">Diagnose</div>
+          <div class="problem-title">Identify The Root Cause</div>
+          <p class="problem-p">Depression, anxiety, low discipline, stalled fitness, identity confusion. We isolate the underlying problem &mdash; hormonal, neurological, behavioural, or psychological.</p>
+        </div>
+        <div class="problem-card">
+          <span class="problem-icon">&#9881;</span>
+          <div class="problem-label problem-label--preempt">Protocol</div>
+          <div class="problem-title">Build The System</div>
+          <p class="problem-p">Personalised protocols for endocrine optimisation, circadian regulation, cognitive reframing, and structured training. Every intervention is evidence-based.</p>
+        </div>
+        <div class="problem-card">
+          <span class="problem-icon">&#9889;</span>
+          <div class="problem-label problem-label--deter">Execute</div>
+          <div class="problem-title">Implement With Precision</div>
+          <p class="problem-p">Weekly tracking. Measurable outcomes. Adjustments based on data, not feelings. A clinical approach to human transformation &mdash; for students, professionals, parents, anyone.</p>
+        </div>
+        <div class="problem-card">
+          <span class="problem-icon">&#128300;</span>
+          <div class="problem-label problem-label--respond">Verified</div>
+          <div class="problem-title">Backed By AIIMS Research</div>
+          <p class="problem-p">40+ years of neurophysiology research. 3 international patents. 100+ peer-reviewed publications. Not motivation &mdash; medicine.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glow Divider -->
+  <div class="glow-divider"></div>
+
+  <!-- Origin -->
+  <section class="sec scroll-section">
+    <div class="container">
+      <div class="r">
+        <p class="sec-tag">Case Study: The Founder</p>
+        <h2 class="sec-h">Depression. ADHD. No resources.<br><strong>Rebuilt from clinical-grade protocols.</strong></h2>
+      </div>
+      <p class="sec-p r rd1">
+        At my lowest point, I was dealing with clinical depression, ADHD, and body dysmorphia. No money, no mentors, no blueprint. I studied endocrine optimisation, circadian biology, and cognitive neuroscience &mdash; then applied every principle to my own body and mind. <strong>The system worked.</strong>
+      </p>
+      <p class="sec-p r rd2">
+        My father &mdash; <strong>Dr. HN Mallick, former Professor of Physiology at AIIMS New Delhi</strong> &mdash; provided the clinical foundation. His 40 years of neurophysiology research became the backbone of every protocol. Now the same system is available to anyone &mdash; students, working professionals, parents, retirees &mdash; anyone who wants to rebuild at any stage of life.
+      </p>
+    </div>
+  </section>
+
+  <!-- Before / After -->
+  <section class="ba scroll-section">
+    <div class="container">
+      <div class="ba-grid r">
+        <div class="ba-panel">
+          <img src="before.jpg" alt="Before" loading="lazy">
+          <span class="ba-tag">Before</span>
+        </div>
+        <div class="ba-panel">
+          <img src="after.jpg" alt="After" loading="lazy">
+          <span class="ba-tag ba-tag--after">After</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats scroll-section" id="statsSection">
+    <div class="stat">
+      <div class="stat-num" data-target="10" data-suffix="+">0</div>
+      <div class="stat-label">Lives Transformed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="8" data-suffix="">0</div>
+      <div class="stat-label">Clinical Programs</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="40" data-suffix="+">0</div>
+      <div class="stat-label">Years Research Backing</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="20" data-suffix="">0</div>
+      <div class="stat-label">Age &mdash; Self Made</div>
+    </div>
+  </div>
+
+  <!-- Glow Divider -->
+  <div class="glow-divider"></div>
+
+  <!-- Founder -->
+  <section class="sec scroll-section">
+    <div class="container">
+      <div class="founder-wrap">
+        <div class="founder-img r">
+          <img src="founder.jpg" alt="Vanshraj Mallick" loading="lazy">
+        </div>
+        <div class="founder-text">
+          <p class="sec-tag r">The Architect</p>
+          <div class="founder-name r rd1">Vanshraj Mallick</div>
+          <div class="founder-role r rd1">Founder &mdash; 20 years old</div>
+          <p class="founder-bio r rd2">
+            Rebuilt himself from clinical depression using evidence-based protocols. <strong>Son of Dr. HN Mallick (AIIMS, 40+ years neurophysiology).</strong> Now delivers the same clinical-grade system to anyone ready to transform &mdash; regardless of age or background.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Glow Divider -->
+  <div class="glow-divider"></div>
+
+  <!-- Pillars -->
+  <section class="sec sec-center scroll-section" id="system">
+    <div class="container">
+      <p class="sec-tag r">The System</p>
+      <h2 class="sec-h r rd1">Three clinical pillars. <strong>One system.</strong></h2>
+    </div>
+    <div class="container" style="margin-top:48px;">
+      <div class="pillar-grid r rd2">
+        <div class="pillar">
+          <div class="pillar-num">01</div>
+          <h3 class="pillar-title">Physical Protocol</h3>
+          <p class="pillar-p">Structured resistance training. Endocrine optimisation. Circadian regulation. Nutrition protocols based on your metabolic profile. Measurable physical outcomes tracked weekly.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02</div>
+          <h3 class="pillar-title">Psychological Framework</h3>
+          <p class="pillar-p">Cognitive reframing. Emotional regulation. Behavioural pattern analysis. Structured intervention for the mental barriers that silently drive self-sabotage across every age group.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03</div>
+          <h3 class="pillar-title">Identity Architecture</h3>
+          <p class="pillar-p">The component most programs ignore. Systematic reconstruction of how you see yourself, operate daily, and present to the world. Applicable whether you're 18 or 60.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who This Is For -->
+  <section class="sec scroll-section">
+    <div class="container">
+      <div class="sec-center">
+        <p class="sec-tag r">Who This Is For</p>
+        <h2 class="sec-h r rd1">Any age. Any stage. <strong>One system.</strong></h2>
+      </div>
+      <div class="audience-grid">
+        <div class="audience-card r">
+          <span class="audience-icon">&#127891;</span>
+          <div class="audience-title">Students</div>
+          <p class="audience-p">Focus problems, exam stress, no routine, low confidence. Build discipline and a body that supports your ambitions.</p>
+        </div>
+        <div class="audience-card r rd1">
+          <span class="audience-icon">&#128188;</span>
+          <div class="audience-title">Professionals</div>
+          <p class="audience-p">Burnout, weight gain, mental fog, zero energy after work. Reclaim your performance with structured protocols.</p>
+        </div>
+        <div class="audience-card r rd2">
+          <span class="audience-icon">&#127968;</span>
+          <div class="audience-title">Parents</div>
+          <p class="audience-p">Lost yourself raising a family. Health declined, identity faded. Rebuild without sacrificing your responsibilities.</p>
+        </div>
+        <div class="audience-card r rd3">
+          <span class="audience-icon">&#9968;</span>
+          <div class="audience-title">Retirees</div>
+          <p class="audience-p">Vitality dropping, muscle loss, low motivation. Science-backed protocols to rebuild strength and purpose at any age.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-divider"></div>
+
+  <!-- Science Section -->
+  <section class="sec scroll-section" style="padding-top:80px;">
+    <div class="container">
+      <div class="science-banner">
+        <div class="science-banner-line"></div>
+        <p class="sec-tag r">Backed By Science</p>
+        <h2 class="sec-h r rd1" style="max-width:700px;">Not bro science.<br><strong>40 years of AIIMS research.</strong></h2>
+        <div class="science-grid r rd2">
+          <div class="science-doc-card">
+            <div class="science-doc-name">Dr. Hrudananda Mallick</div>
+            <div class="science-doc-creds">MD, PhD (Neurophysiology), FAMS</div>
+            <div class="science-doc-affil">Former Professor of Physiology, AIIMS New Delhi &bull; President, Asian Sleep Research Society</div>
+            <ul class="science-cred-list">
+              <li>MBBS, MD &amp; PhD from AIIMS New Delhi</li>
+              <li>35+ years Professor at AIIMS (India's #1 medical institution)</li>
+              <li>President, Indian Society for Sleep Research</li>
+              <li>President, Asian Sleep Research Society (2012&ndash;2025)</li>
+              <li>Governing Council Member, World Sleep Society</li>
+              <li>Fellow of National Academy of Medical Sciences (FAMS)</li>
+              <li>B.K. Anand Gold Medal &amp; Lifetime Achievement Award</li>
+              <li>3 international patents (US, EU, Canada) &mdash; glutamate regulation in the brain</li>
+              <li>100+ peer-reviewed publications in sleep, neurophysiology &amp; psychophysiology</li>
+              <li>Postdoctoral training in neurophysiology, Toyama University, Japan</li>
+            </ul>
+          </div>
+          <div class="science-text">
+            <p><strong>Dr. Mallick's research in sleep architecture, neurophysiology, and dopaminergic systems is the scientific backbone behind every Metamorphosis protocol.</strong></p>
+            <br>
+            <p>His work on circadian biology, serotonergic modulation, and the neural mechanisms of sleep directly informs every protocol. Published in <em>Brain Research</em>, <em>Neuroscience</em>, <em>Sleep</em>, and <em>Frontiers in Neurology</em>.</p>
+            <br>
+            <p>This system serves everyone &mdash; students struggling with focus, professionals battling burnout, parents reclaiming their health, retirees rebuilding vitality. <strong>We don't manage symptoms. We eliminate root causes.</strong> Anyone can transform at any point in life with the right clinical framework.</p>
+            <div class="science-aiims-tag">AIIMS New Delhi &mdash; India's #1 Medical Institution</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-line"></div>
+
+  <!-- Buy: Gym Plan -->
+  <section class="sec sec-center scroll-section" id="gym">
+    <div class="container">
+      <p class="sec-tag r">Start Here</p>
+      <h2 class="sec-h r rd1">The Gym Plan</h2>
+      <p class="sec-p r rd2" style="margin-bottom:48px;">The entry point. Your personalised training system, designed for your body, your goals, your schedule.</p>
+
+      <div class="currency-bar r rd2">
+        <span class="currency-bar-label">View prices in</span>
+        <select class="currency-select" id="currencySelect">
+          <option value="INR">&#8377; INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">&euro; EUR</option>
+          <option value="GBP">&pound; GBP</option>
+          <option value="AED">AED</option>
+          <option value="SAR">SAR</option>
+          <option value="CAD">C$ CAD</option>
+          <option value="AUD">A$ AUD</option>
+          <option value="SGD">S$ SGD</option>
+          <option value="MYR">RM MYR</option>
+          <option value="BDT">&#2547; BDT</option>
+          <option value="NPR">Rs NPR</option>
+          <option value="PKR">Rs PKR</option>
+          <option value="LKR">Rs LKR</option>
+        </select>
+      </div>
+
+      <div class="buy-card r rd3">
+        <div class="buy-tag">Most Popular</div>
+        <div class="buy-title">Gym Plan</div>
+        <div class="buy-desc">A complete personalised workout and nutrition system built for results.</div>
+        <div class="buy-price" data-inr="1999">&#8377;1,999</div>
+        <div class="buy-price-sub">One-time payment</div>
+        <ul class="buy-features">
+          <li>Personalised workout program</li>
+          <li>Custom macro &amp; nutrition plan</li>
+          <li>Progressive overload tracking</li>
+          <li>Designed for your body type</li>
+          <li>WhatsApp delivery within 24hrs</li>
+        </ul>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfL_2fbiwoMijdo_48XYXgcNSxDBuQAkqPQJ4VCGzEvJ9ubfw/viewform?usp=dialog" target="_blank" class="buy-btn" data-inr-btn="1999">Buy Now &mdash; &#8377;1,999</a>
+        <div class="buy-note">Delivered via WhatsApp after payment confirmation</div>
+        <div class="currency-approx" id="currencyNote" style="display:none;"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-line"></div>
+
+  <!-- Other Tiers -->
+  <section class="sec scroll-section" id="programs">
+    <div class="container">
+      <p class="sec-tag r">All Programs</p>
+      <h2 class="sec-h r rd1">Choose your <strong>level.</strong></h2>
+      <p class="sec-p r rd2" style="margin-bottom:48px;">Every tier is built on the same clinical system. Explore each program and book a consultation to find the right fit.</p>
+
+      <div class="tier-list">
+        <div class="tier-row r">
+          <div><div class="tier-name">Gym Training</div><div class="tier-sub">Gym Plan + weekly consultancy</div></div>
+          <div class="tier-spots">30 spots</div>
+          <a href="gym-training.html" class="tier-cta">Enquire</a>
+        </div>
+        <div class="tier-row r">
+          <div><div class="tier-name">Looks Dev + Gym</div><div class="tier-sub">Full looks overhaul + training</div></div>
+          <div class="tier-spots">20 spots</div>
+          <a href="looks-dev.html" class="tier-cta">Enquire</a>
+        </div>
+        <div class="tier-row r">
+          <div><div class="tier-name">Metamorphosis Course</div><div class="tier-sub">Group classes + community</div></div>
+          <div class="tier-spots">99 spots</div>
+          <a href="metamorphosis-course.html" class="tier-cta">Enquire</a>
+        </div>
+        <div class="tier-row r">
+          <div><div class="tier-name">Ultra Premium</div><div class="tier-sub">Gym + looks + metamorphosis + 1-on-1 + 1 free sleep study + medical certificates</div><div class="tier-badge">Secret Society</div></div>
+          <div class="tier-spots">20 spots</div>
+          <a href="ultra-premium.html" class="tier-cta">Apply</a>
+        </div>
+        <div class="tier-row r">
+          <div><div class="tier-name">3-Month Program</div><div class="tier-sub">Everything in Ultra for 3 months + workshops + 1 free sleep study + medical certificates</div><div class="tier-badge">Secret Society V</div></div>
+          <div class="tier-spots">10 spots</div>
+          <a href="3-month-program.html" class="tier-cta">Apply</a>
+        </div>
+        <div class="tier-row r">
+          <div><div class="tier-name">Super Plus</div><div class="tier-sub">Exclusive &mdash; details on application + 1 free sleep study + medical certificates</div><div class="tier-badge">By Invitation</div></div>
+          <div class="tier-spots">5 spots</div>
+          <a href="super-plus.html" class="tier-cta">Apply</a>
+        </div>
+        <div class="tier-row r">
+          <div><div class="tier-name">Personal Life Training</div><div class="tier-sub">3 months, in-person. Delhi NCR / Mumbai. + 1 free sleep study + medical certificates</div><div class="tier-badge">Secret Society</div></div>
+          <div class="tier-spots">1 spot</div>
+          <a href="personal-life-training.html" class="tier-cta">Apply</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-line"></div>
+
+  <!-- How It Works -->
+  <section class="sec sec-center scroll-section">
+    <div class="container">
+      <p class="sec-tag r">How It Works</p>
+      <h2 class="sec-h r rd1">Three steps. <strong>That's it.</strong></h2>
+    </div>
+    <div class="container">
+      <div class="process-grid r rd2">
+        <div class="process-step">
+          <div class="process-num">01</div>
+          <div class="process-title">Fill The Form</div>
+          <p class="process-p">Tell us about yourself, your goals, and where you are now. Takes 2 minutes.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-num">02</div>
+          <div class="process-title">We Reach Out</div>
+          <p class="process-p">We contact you via WhatsApp within 24 hours to discuss the right program.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-num">03</div>
+          <div class="process-title">Begin</div>
+          <p class="process-p">Start your transformation with a personalised protocol built for your situation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-line"></div>
+
+  <!-- FAQ -->
+  <section class="sec scroll-section" id="faq">
+    <div class="container">
+      <div class="faq-list">
+        <div class="r" style="margin-bottom:40px;">
+          <p class="sec-tag">FAQ</p>
+          <h2 class="sec-h">Common <strong>questions.</strong></h2>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-q-text">Is this just another self-help course?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">No. This is a clinical performance system built on 40 years of AIIMS neurophysiology research. Every protocol is evidence-based &mdash; endocrine optimisation, circadian regulation, structured training. You get a strategist, not a motivational speaker. It works for anyone at any stage of life.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-q-text">Who is this for?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Anyone. Students, working professionals, parents, retirees &mdash; anyone struggling with fitness, mental health, discipline, or identity. Whether you're 18 or 60, the system adapts to your specific situation. Transformation has no age limit.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-q-text">Do I need gym experience?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">None. Your protocol is built from scratch for your body and experience level. Some of our best results came from people who'd never touched a weight.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-q-text">What programs do you offer?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">8 tiers from Gym Plan to Personal Life Training. The Gym Plan is available to buy directly. For everything else, fill out the survey and we'll guide you to the right fit.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span class="faq-q-text">How much does it cost?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">The Gym Plan starts at &#8377;1,999. Higher tiers are discussed after your application. WhatsApp +91 7042175845 for a conversation &mdash; no pressure.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final -->
+  <section class="final scroll-section" id="consultation">
+    <div class="final-glow"></div>
+    <h2 class="final-h r">Schedule a <strong>Consultation.</strong></h2>
+    <p class="final-p r rd1">Reach out directly to discuss your goals and determine the right program for you. We respond within 24 hours.</p>
+    <div class="contact-row r rd2">
+      <a href="https://wa.me/917042175845" target="_blank" class="contact-a">
+        <div class="contact-label">WhatsApp</div>
+        <div>+91 7042175845</div>
+      </a>
+      <a href="tel:+917042175845" class="contact-a">
+        <div class="contact-label">Phone</div>
+        <div>+91 7042175845</div>
+      </a>
+      <a href="mailto:zxntana@pm.me" class="contact-a">
+        <div class="contact-label">Email</div>
+        <div>zxntana@pm.me</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="vision.html">Vision</a>
+    <a href="services.html">Services</a>
+    <a href="privacy.html">Privacy</a>
+    <div style="margin-top:12px;" id="footerYear"></div>
+  </footer>
+
+  </div><!-- /page-content -->
+
+  <script>
+    (function() {
+      'use strict';
+
+      /* ═══ Scroll Progress Bar ═══ */
+      var progressBar = document.getElementById('scrollProgress');
+      function updateProgress() {
+        var scrollTop = window.pageYOffset;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = pct + '%';
+      }
+
+      /* ═══ Nav solid on scroll ═══ */
+      var nav = document.getElementById('nav');
+      function updateNav() {
+        if (window.pageYOffset > 80) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+      }
+
+      /* ═══ Scroll-driven section reveals ═══ */
+      var scrollSections = document.querySelectorAll('.scroll-section');
+      var sectionObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in-view');
+            sectionObs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -60px 0px' });
+      scrollSections.forEach(function(s) { sectionObs.observe(s); });
+
+      /* ═══ Reveal (staggered children) ═══ */
+      var els = document.querySelectorAll('.r');
+      var revealObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) { e.target.classList.add('v'); revealObs.unobserve(e.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function(el) { revealObs.observe(el); });
+
+      /* ═══ Count-up animation for stats ═══ */
+      var statsCounted = false;
+      var statsSection = document.getElementById('statsSection');
+      var statsObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting && !statsCounted) {
+            statsCounted = true;
+            animateStats();
+            statsObs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.3 });
+      if (statsSection) statsObs.observe(statsSection);
+
+      function animateStats() {
+        var nums = document.querySelectorAll('.stat-num[data-target]');
+        nums.forEach(function(el) {
+          var target = parseInt(el.getAttribute('data-target'));
+          var suffix = el.getAttribute('data-suffix') || '';
+          var duration = 2000;
+          var start = 0;
+          var startTime = null;
+
+          function step(timestamp) {
+            if (!startTime) startTime = timestamp;
+            var progress = Math.min((timestamp - startTime) / duration, 1);
+            var ease = 1 - Math.pow(1 - progress, 3);
+            var current = Math.floor(ease * target);
+            el.textContent = current.toLocaleString() + suffix;
+            if (progress < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      /* ═══ Aurora parallax on scroll ═══ */
+      var orbs = document.querySelectorAll('.aurora-orb');
+      function updateAurora() {
+        var y = window.pageYOffset;
+        orbs.forEach(function(orb, i) {
+          var speed = 0.04 + (i * 0.02);
+          orb.style.transform += '';
+          orb.style.top = (parseFloat(orb.dataset.origTop || 0)) + (y * speed) + 'px';
+        });
+      }
+      // Store original top positions
+      orbs.forEach(function(orb) {
+        orb.dataset.origTop = orb.getBoundingClientRect().top + window.pageYOffset;
+      });
+
+      /* ═══ Hero parallax fade ═══ */
+      var hero = document.getElementById('hero');
+      function updateHero() {
+        var y = window.pageYOffset;
+        var h = window.innerHeight;
+        if (y < h) {
+          var pct = y / h;
+          hero.style.opacity = 1 - pct * 0.8;
+          hero.style.transform = 'translateY(' + (y * 0.3) + 'px)';
+        }
+      }
+
+      /* ═══ Unified scroll handler ═══ */
+      var ticking = false;
+      window.addEventListener('scroll', function() {
+        if (!ticking) {
+          requestAnimationFrame(function() {
+            updateProgress();
+            updateNav();
+            updateHero();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+
+      // Init
+      updateProgress();
+      updateNav();
+
+      /* ═══ FAQ Accordion ═══ */
+      document.querySelectorAll('.faq-item').forEach(function(item) {
+        var btn = item.querySelector('.faq-q');
+        var ans = item.querySelector('.faq-a');
+        if (btn && ans) {
+          btn.addEventListener('click', function() {
+            var open = item.classList.contains('open');
+            item.parentElement.querySelectorAll('.faq-item.open').forEach(function(o) {
+              if (o !== item) { o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; }
+            });
+            if (open) { item.classList.remove('open'); ans.style.maxHeight = null; }
+            else { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+          });
+        }
+      });
+
+      /* ═══ Mobile menu ═══ */
+      var menuBtn = document.getElementById('navMenu');
+      var navRight = document.getElementById('navRight');
+      if (menuBtn && navRight) {
+        menuBtn.addEventListener('click', function() { navRight.classList.toggle('open'); });
+        navRight.querySelectorAll('a').forEach(function(a) {
+          a.addEventListener('click', function() { navRight.classList.remove('open'); });
+        });
+      }
+
+      /* ═══ Smooth scroll ═══ */
+      document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          var href = this.getAttribute('href');
+          if (href === '#') return;
+          var target = document.querySelector(href);
+          if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+        });
+      });
+
+      /* ═══ Currency Converter ═══ */
+      var RATES = {
+        INR: { rate: 1, symbol: '\u20B9', prefix: true },
+        USD: { rate: 0.012, symbol: '$', prefix: true },
+        EUR: { rate: 0.011, symbol: '\u20AC', prefix: true },
+        GBP: { rate: 0.0094, symbol: '\u00A3', prefix: true },
+        AED: { rate: 0.044, symbol: 'AED ', prefix: true },
+        SAR: { rate: 0.045, symbol: 'SAR ', prefix: true },
+        CAD: { rate: 0.016, symbol: 'C$', prefix: true },
+        AUD: { rate: 0.018, symbol: 'A$', prefix: true },
+        SGD: { rate: 0.016, symbol: 'S$', prefix: true },
+        MYR: { rate: 0.053, symbol: 'RM ', prefix: true },
+        BDT: { rate: 1.44, symbol: '\u09F3', prefix: true },
+        NPR: { rate: 1.6, symbol: 'Rs ', prefix: true },
+        PKR: { rate: 3.35, symbol: 'Rs ', prefix: true },
+        LKR: { rate: 3.56, symbol: 'Rs ', prefix: true }
+      };
+
+      var TZ_CURRENCY = {
+        'America/New_York': 'USD', 'America/Chicago': 'USD', 'America/Denver': 'USD',
+        'America/Los_Angeles': 'USD', 'America/Toronto': 'CAD', 'America/Vancouver': 'CAD',
+        'Europe/London': 'GBP', 'Europe/Paris': 'EUR', 'Europe/Berlin': 'EUR',
+        'Europe/Amsterdam': 'EUR', 'Europe/Madrid': 'EUR', 'Europe/Rome': 'EUR',
+        'Asia/Dubai': 'AED', 'Asia/Riyadh': 'SAR', 'Asia/Singapore': 'SGD',
+        'Asia/Kuala_Lumpur': 'MYR', 'Australia/Sydney': 'AUD', 'Australia/Melbourne': 'AUD',
+        'Asia/Dhaka': 'BDT', 'Asia/Kathmandu': 'NPR', 'Asia/Karachi': 'PKR',
+        'Asia/Colombo': 'LKR', 'Asia/Kolkata': 'INR', 'Asia/Mumbai': 'INR'
+      };
+
+      var currSel = document.getElementById('currencySelect');
+      var currNote = document.getElementById('currencyNote');
+
+      function detectCurrency() {
+        try {
+          var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          return TZ_CURRENCY[tz] || 'INR';
+        } catch(e) { return 'INR'; }
+      }
+
+      function formatPrice(amount, code) {
+        var c = RATES[code];
+        var val = Math.round(amount * c.rate);
+        var formatted = val.toLocaleString();
+        return c.symbol + formatted;
+      }
+
+      function updatePrices(code) {
+        var c = RATES[code];
+        if (!c) return;
+
+        document.querySelectorAll('[data-inr]').forEach(function(el) {
+          var inr = parseInt(el.getAttribute('data-inr'));
+          el.textContent = formatPrice(inr, code);
+        });
+
+        document.querySelectorAll('[data-inr-btn]').forEach(function(el) {
+          var inr = parseInt(el.getAttribute('data-inr-btn'));
+          el.textContent = 'Buy Now \u2014 ' + formatPrice(inr, code);
+        });
+
+        if (code !== 'INR') {
+          currNote.style.display = 'block';
+          currNote.textContent = 'Approximate conversion \u2022 Rates may vary \u2022 Final price in INR (\u20B91,999)';
+        } else {
+          currNote.style.display = 'none';
+        }
+      }
+
+      /* ═══ Hero Rotating Text ═══ */
+      var rotateInner = document.getElementById('heroRotateInner');
+      var rotateWords = rotateInner ? rotateInner.querySelectorAll('.hero-rotate-word') : [];
+      var rotateIdx = 0;
+      if (rotateInner && rotateWords.length > 1) {
+        setInterval(function() {
+          rotateIdx = (rotateIdx + 1) % rotateWords.length;
+          rotateInner.style.transform = 'translateY(-' + (rotateIdx * (100 / rotateWords.length)) + '%)';
+        }, 3500);
+      }
+
+      var detected = detectCurrency();
+      currSel.value = detected;
+      if (detected !== 'INR') updatePrices(detected);
+
+      currSel.addEventListener('change', function() {
+        updatePrices(this.value);
+      });
+
+      /* ═══ Theme Toggle ═══ */
+      var themeToggle = document.getElementById('themeToggle');
+      var savedTheme = localStorage.getItem('mm-theme');
+      if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function() {
+          var current = document.documentElement.getAttribute('data-theme');
+          var next = current === 'light' ? 'dark' : 'light';
+          if (next === 'dark') {
+            document.documentElement.removeAttribute('data-theme');
+          } else {
+            document.documentElement.setAttribute('data-theme', next);
+          }
+          localStorage.setItem('mm-theme', next);
+        });
+      }
+
+      /* ═══ Dynamic Copyright Year ═══ */
+      var fy = document.getElementById('footerYear');
+      if (fy) fy.textContent = '\u00A9 ' + new Date().getFullYear() + ' Project Metamorphosis';
+
+      /* ═══ Form URL (Gym Plan + Get Started only) ═══ */
+      var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfL_2fbiwoMijdo_48XYXgcNSxDBuQAkqPQJ4VCGzEvJ9ubfw/viewform?usp=dialog';
+    })();
+  </script>
+</body>
+</html>
